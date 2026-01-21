@@ -1,6 +1,6 @@
-# Latin to English Translator
+# TranslateGemma CLI
 
-A command-line tool that translates Latin text to English using [TranslateGemma](https://ollama.com/library/translategemma) via the Ollama API.
+A command-line tool for translating text between languages using [TranslateGemma](https://ollama.com/library/translategemma) via the Ollama API.
 
 ## Prerequisites
 
@@ -16,56 +16,79 @@ A command-line tool that translates Latin text to English using [TranslateGemma]
 
 ## Usage
 
-### Translate text directly
+### Basic translation (Latin to English by default)
 
 ```bash
 python translate_latin.py "Cogito ergo sum"
+```
+
+### Specify source and target languages
+
+```bash
+python translate_latin.py -s es -t en "Hola mundo"        # Spanish to English
+python translate_latin.py -s en -t fr "Hello world"       # English to French
+python translate_latin.py -s de -t ja "Guten Morgen"      # German to Japanese
 ```
 
 ### Read from a file
 
 ```bash
 python translate_latin.py -i input.txt
+python translate_latin.py -s fr -t en -i french_text.txt
 ```
 
-### Read from a file and write to a file
+### Write to a file
 
 ```bash
 python translate_latin.py -i input.txt -o output.txt
+python translate_latin.py -s la -t de -i latin.txt -o german.txt
 ```
 
 ### Interactive mode
 
 ```bash
 python translate_latin.py --interactive
+python translate_latin.py -s en -t es --interactive
 ```
 
-Or simply run without arguments:
+### List supported languages
 
 ```bash
-python translate_latin.py
-```
-
-### Use a different model variant
-
-```bash
-python translate_latin.py -m translategemma:4b "Veni, vidi, vici"
+python translate_latin.py --languages
 ```
 
 ## Command Line Options
 
 | Option | Description |
 |--------|-------------|
-| `text` | Latin text to translate (positional argument) |
-| `-i`, `--input FILE` | Input file containing Latin text |
-| `-o`, `--output FILE` | Output file for the English translation |
+| `text` | Text to translate (positional argument) |
+| `-s`, `--source LANG` | Source language code (default: `la` for Latin) |
+| `-t`, `--target LANG` | Target language code (default: `en` for English) |
+| `-i`, `--input FILE` | Input file containing text to translate |
+| `-o`, `--output FILE` | Output file for the translation |
 | `--interactive` | Run in interactive mode |
 | `-m`, `--model MODEL` | Ollama model to use (default: `translategemma:12b`) |
+| `--languages` | List supported language codes |
 | `-h`, `--help` | Show help message |
 
-## Model Variants
+## Language Codes
 
-TranslateGemma is available in three sizes:
+Common language codes (ISO 639-1):
+
+| Code | Language | Code | Language |
+|------|----------|------|----------|
+| `en` | English | `ja` | Japanese |
+| `es` | Spanish | `ko` | Korean |
+| `fr` | French | `ar` | Arabic |
+| `de` | German | `hi` | Hindi |
+| `it` | Italian | `la` | Latin |
+| `pt` | Portuguese | `el` | Greek |
+| `ru` | Russian | `he` | Hebrew |
+| `zh` | Chinese | `tr` | Turkish |
+
+Run `python translate_latin.py --languages` for a full list. TranslateGemma supports 55 languages.
+
+## Model Variants
 
 | Model | Size | Command |
 |-------|------|---------|
@@ -76,15 +99,17 @@ TranslateGemma is available in three sizes:
 ## Examples
 
 ```bash
-# Famous quotes
-python translate_latin.py "Cogito ergo sum"
-# Output: I think, therefore I am.
-
+# Latin to English (default)
 python translate_latin.py "Veni, vidi, vici"
-# Output: I came, I saw, I conquered.
 
-# Translate a document
-python translate_latin.py -i cicero.txt -o cicero_english.txt
+# Spanish to English
+python translate_latin.py -s es -t en "Buenos días, ¿cómo estás?"
+
+# English to German
+python translate_latin.py -s en -t de "The quick brown fox jumps over the lazy dog"
+
+# Translate a document from French to English
+python translate_latin.py -s fr -t en -i document.txt -o translated.txt
 ```
 
 ## Troubleshooting
